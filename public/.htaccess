@@ -1,0 +1,94 @@
+# Wiki INEO — Configuration Apache sécurisée
+# Nécessite : mod_rewrite, mod_headers, mod_deflate
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+# ─── HTTPS forcé ─────────────────────────────────────────────────────────────
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^localhost [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ─── Front Controller ────────────────────────────────────────────────────────
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# ─── Protection des fichiers sensibles ───────────────────────────────────────
+<FilesMatch "\.(env|log|sql|md|json|lock|git|ini|conf|bak|sh)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(composer\.|package\.|webpack\.)">
+    Require all denied
+</FilesMatch>
+
+# Bloquer accès aux dossiers cachés (.git, .ssh…)
+RewriteRule ^\.(.+) - [F,L]
+
+# ─── En-têtes de sécurité ────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    # HSTS (activer en prod après validation SSL)
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Supprimer les en-têtes qui révèlent des infos serveur
+    Header unset X-Powered-By
+    Header unset Server
+
+    # Cache statiques
+    <FilesMatch "\.(css|js|png|jpg|jpeg|gif|svg|ico|woff2|woff|ttf)$">
+        Header set Cache-Control "public, max-age=86400, must-revalidate"
+    </FilesMatch>
+
+    # Pas de cache pour le HTML/JSON dynamique
+    <FilesMatch "\.(php)$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# ─── Compression GZIP ────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml text/xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ─── Limites upload ──────────────────────────────────────────────────────────
+<IfModule mod_php.c>
+    php_value upload_max_filesize 512M
+    php_value post_max_size 520M
+    php_value max_execution_time 300
+    php_value memory_limit 256M
+    php_flag session.cookie_httponly On
+    php_flag session.cookie_secure On
+    php_value session.cookie_samesite Strict
+    php_flag expose_php Off
+</IfModule>
+
+# ─── Bloquer les User-Agents malveillants ────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|nmap|masscan|zgrab|zgrab2|libwww-perl|python-requests|Go-http-client) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# ─── Rate limiting basique sur /login ────────────────────────────────────────
+# (Géré en PHP mais on peut ajouter mod_evasive côté Apache si disponible)
+
+# ─── Types MIME ──────────────────────────────────────────────────────────────
+<IfModule mod_mime.c>
+    AddType application/javascript .js
+    AddType text/css .css
+    AddType image/svg+xml .svg
+    AddType font/woff2 .woff2
+</IfModule>

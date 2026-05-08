@@ -1,0 +1,11 @@
+.env
+storage/documents/
+storage/temp/
+storage/logs/
+storage/thumbnails/
+storage/exports/
+vendor/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

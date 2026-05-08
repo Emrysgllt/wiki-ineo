@@ -1,0 +1,122 @@
+/* ─── Variables ──────────────────────────────────────────────────────────── */
+:root {
+    --wiki-sidebar-w: 260px;
+    --wiki-primary: #0d6efd;
+    --wiki-transition: all .2s ease;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────────── */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    font-size: .9375rem;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main { flex: 1; }
+
+/* ─── Avatar ─────────────────────────────────────────────────────────────── */
+.avatar-circle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem;
+    border: 2px solid rgba(255,255,255,.3);
+    flex-shrink: 0;
+}
+
+/* ─── Cards / hover ──────────────────────────────────────────────────────── */
+.hover-shadow:hover { box-shadow: 0 .5rem 1rem rgba(0,0,0,.1) !important; }
+.hover-lift {
+    transition: var(--wiki-transition);
+}
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.12) !important;
+}
+.transition { transition: var(--wiki-transition); }
+
+/* ─── Drop zone upload ───────────────────────────────────────────────────── */
+.drop-zone {
+    border: 2px dashed #adb5bd !important;
+    transition: var(--wiki-transition);
+    cursor: pointer;
+}
+.drop-zone.drag-over {
+    border-color: var(--wiki-primary) !important;
+    background-color: rgba(13,110,253,.05);
+}
+
+/* ─── Sidebar arbre dossiers ─────────────────────────────────────────────── */
+.folder-tree .folder-item {
+    padding: .25rem .5rem;
+    border-radius: .375rem;
+    cursor: pointer;
+    transition: background .15s;
+}
+.folder-tree .folder-item:hover { background: rgba(0,0,0,.05); }
+.folder-tree .folder-item.active { background: rgba(13,110,253,.1); color: var(--wiki-primary); }
+
+/* ─── Badges fichiers ────────────────────────────────────────────────────── */
+.badge-file {
+    font-size: .7rem;
+    padding: .2em .5em;
+    border-radius: .25rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ─── Recherche suggestions ──────────────────────────────────────────────── */
+#search-suggestions {
+    z-index: 1100;
+    max-height: 360px;
+    overflow-y: auto;
+    border-top: none;
+    border-radius: 0 0 .5rem .5rem;
+}
+
+/* ─── Notification panel ─────────────────────────────────────────────────── */
+.notif-item { border-left: 3px solid transparent; }
+.notif-item:not(.read) { border-left-color: var(--wiki-primary); background: rgba(13,110,253,.03); }
+
+/* ─── Breadcrumb ─────────────────────────────────────────────────────────── */
+.breadcrumb { font-size: .875rem; }
+
+/* ─── Tables ─────────────────────────────────────────────────────────────── */
+.table td { vertical-align: middle; }
+
+/* ─── Letter spacing code TOTP ──────────────────────────────────────────── */
+.letter-spacing-3 { letter-spacing: .3em; }
+
+/* ─── Min-width utils ────────────────────────────────────────────────────── */
+.min-width-0 { min-width: 0; }
+
+/* ─── Spinner overlay ────────────────────────────────────────────────────── */
+.overlay-spinner {
+    position: fixed; inset: 0;
+    background: rgba(255,255,255,.7);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
+}
+
+/* ─── PDF preview ────────────────────────────────────────────────────────── */
+.pdf-container iframe { min-height: 600px; }
+
+/* ─── Markdown editor ────────────────────────────────────────────────────── */
+.procedure-content {
+    font-family: inherit;
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+/* ─── Dark mode (préférence système) ────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+    [data-bs-theme="auto"] { color-scheme: dark; }
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+    .navbar-brand { font-size: 1rem; }
+    main { padding: .75rem !important; }
+}
