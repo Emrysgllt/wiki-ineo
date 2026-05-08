@@ -10,7 +10,7 @@ INSERT IGNORE INTO `users` (
     1,
     'admin',
     'admin@ineo.local',
-    '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+    '$2y$12$S3eHN/qj8BV24fSWtXk3Feox6jhF4f.BOr6FWf/fBRSuPpAKLEoRm',
     'Administrateur',
     'INEO',
     'Administrateur',

@@ -3,9 +3,9 @@
  * Point d'entrée du framework — chargé par public/index.php et les scripts CLI
  */
 
-define('ROOT',    dirname(__DIR__));
-define('APP',     ROOT . '/app');
-define('STORAGE', ROOT . '/storage');
+defined('ROOT')    || define('ROOT',    dirname(__DIR__));
+defined('APP')     || define('APP',     ROOT . '/app');
+defined('STORAGE') || define('STORAGE', ROOT . '/storage');
 
 // Variables d'environnement depuis .env si présent
 $envFile = ROOT . '/.env';

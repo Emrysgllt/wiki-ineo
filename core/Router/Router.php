@@ -61,7 +61,9 @@ class Router
     private function toRegex(string $path): string
     {
         $p = preg_replace('/\{(\w+)\}/', '(?P<$1>[^/]+)', $path);
-        return '#^' . $p . '$#';
+        // Accepter avec ou sans slash final
+        $p = rtrim($p, '/');
+        return '#^' . $p . '/?$#';
     }
 
     public function dispatch(string $method, string $uri): void

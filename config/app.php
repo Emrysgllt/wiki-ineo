@@ -11,7 +11,7 @@ return [
     'session' => [
         'name'            => 'WIKISESS',
         'lifetime'        => 7200,
-        'secure'          => true,
+        'secure'          => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
         'httponly'        => true,
         'samesite'        => 'Strict',
         'regenerate_freq' => 300,

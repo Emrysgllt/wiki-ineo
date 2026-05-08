@@ -102,6 +102,6 @@ $router->group('/api', function (Router $r) {
     $r->get('/admin/stats',            'Api\AdminController@stats');
     $r->post('/admin/users/{id}/toggle','Api\AdminController@toggleUser');
 
-}, ['Auth', 'ApiAuth']);
+}, ['ApiAuth']);
 
 return $router;
